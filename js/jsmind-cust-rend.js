@@ -288,7 +288,7 @@ export class CustomRenderer4jsMind {
                         const fgHex = modColorTools.standardizeColorTo6Hex(fgJmColor);
                         const fgHexCorrect = modColorTools.getBlackOrWhiteTextColor(bgBgColor);
                         if (fgHex !== fgHexCorrect) {
-                            jmnode.style.outlineColor = "black";
+                            /** @type {HTMLElement} */ (jmnode).style.outlineColor = "black";
                         }
                         if (contrast < 4.5) {
                             // console.log(jmnode.textContent, { fgColor, bgColor, fgHexCorrect, fgHex, contrast });
@@ -439,11 +439,11 @@ export class CustomRenderer4jsMind {
         btnEdit.style.right = "-4px";
         btnEdit.style.top = "-30px";
 
-        const jmOpt = this.getJmOptions();
+        const jmOpt = /** @type {{view:{line_width:number,line_color:string}}} */ (this.getJmOptions());
         const defaultLineW = jmOpt.view.line_width;
         const defaultLineC = jmOpt.view.line_color;
         // const inpChkChangeLines = modMdcOLD.mkMDCcheckboxInput();
-        const inpChkChangeLines = mkElt("input", { type: "checkbox" });
+        const inpChkChangeLines = /** @type {HTMLInputElement} */ (mkElt("input", { type: "checkbox" }));
         inpChkChangeLines.addEventListener("input", () => {
             disableCardLine(!inpChkChangeLines.checked);
         });
@@ -460,7 +460,9 @@ export class CustomRenderer4jsMind {
             border: true
         });
 
+        /** @type {HTMLElement} */
         let wrapperLineWidth;
+        /** @param {string} ourColor */
         const setSliderLineWidthColor = (ourColor) => {
             divPreviewLine.style.backgroundColor = ourColor;
             wrapperLineWidth.style.setProperty("--active", ourColor);
@@ -522,6 +524,7 @@ export class CustomRenderer4jsMind {
         divLines.style.gap = "10px";
         divLines.style.marginTop = "10px"; // FIX-ME:
 
+        /** @type {{line_color:string,line_width:string}|undefined} */
         let initialLineValues;
         function getLineValues() {
             return {
@@ -571,6 +574,7 @@ export class CustomRenderer4jsMind {
         const contentElts = mkElt("div", undefined,
             [divDesc, divThemeChoices, divBackground, divLines]);
         if (tabRecs.length != contentElts.childElementCount) throw Error("Tab bar setup number mismatch");
+        /** @param {number} idx */
         const onActivateMore = (idx) => {
             // console.log("onActivateMore", idx);
             if (idx > tabRecs.length - 1) { throw Error(`There is no tab at idx=${idx} `); }
@@ -581,7 +585,7 @@ export class CustomRenderer4jsMind {
                     activateThemesTab();
                     break;
                 case 2:
-                    initBgMmTab();
+                    void initBgMmTab();
                     break;
                 case 3:
                     void activateLineTab();
@@ -618,6 +622,8 @@ export class CustomRenderer4jsMind {
 
         // const eltActions = modMdcOLD.mkMDCdialogActions([btnTestMm, btnSaveMm, btnCancelMm]);
         // const dlg = await modMdcOLD.mkMDCdialog(body, eltActions);
+        /** @type {{dom: HTMLElement}} */
+        let dlg;
 
         // const divButtons = mkElt("div", undefined, [btnTestMm, btnSaveMm, btnCancelMm]);
         // body.appendChild(divButtons);
@@ -638,7 +644,7 @@ export class CustomRenderer4jsMind {
         const retVal = await modBasic.showDialog(body, funRetVal, [btnTestMm, btnSaveMm, btnCancelMm]);
         // debugger;
         if (retVal) {
-            funBtnSaveMm();
+            void funBtnSaveMm();
         }
 
         const somethingHasChangedLines = () => {
