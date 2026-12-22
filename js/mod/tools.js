@@ -419,7 +419,7 @@ function alertNetworkTrouble(msg, e) {
             `));
     }
     // new Popup(title, body, undefined, true, id).show();
-    popupDialog(title, body);
+    void popupDialog(title, body);
 }
 
 /** @param {string} msg @param {*} e */

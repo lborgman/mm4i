@@ -237,7 +237,7 @@ export class CustomRenderer4jsMind {
         function activateThemesTab() {
             console.log("activateThemesTab");
             const divThemeChoices = document.getElementById(idThemeChoices);
-            checkThemesContrast(divThemeChoices);
+            void checkThemesContrast(divThemeChoices);
         }
         let allThemesContrastsChecked = false;
         /**
@@ -1176,6 +1176,7 @@ export class CustomRenderer4jsMind {
         function onTaTopicInput() {
             currentShapeEtc.temp.topic = taTopic.value;
             eltCopiedText.textContent = taTopic.value;
+            setStateBtnSave();
         }
         // taTopic.addEventListener("input", () => { onTaTopicInput(); });
         // const initialCustomTopic = currentShapeEtc.nodeCustom;
@@ -1272,6 +1273,7 @@ export class CustomRenderer4jsMind {
                 eltShape.classList.add(tval);
                 currentShapeEtc.shape = tval;
             }
+            setStateBtnSave();
         });
         // FIX-ME: MindmapGlobals
         // if (themeClass) jmnodesShapes.classList.add(themeClass);
@@ -1344,6 +1346,7 @@ export class CustomRenderer4jsMind {
             if (shapeClass) { inpRadio.dataset.shape = shapeClass; }
             // const eltLabel = mkElt("label", undefined, [inpRadio, eltCopy4shape]);
             const eltLabel = mkElt("label", undefined, [inpRadio, eltScaleWrapper]);
+            eltLabel.classList.add("native");
             eltLabel.style.display = "block";
             return eltLabel;
         }
@@ -1592,7 +1595,7 @@ export class CustomRenderer4jsMind {
 
         // const { eltSlider: eltSliderBlur, slider: sliderBlur } = await modMdcOLD.mkMDCslider(0, 5, 0, undefined, "blur", onSliderChange, onSliderInput, false);
         /** @type {{ wrapper: HTMLElement, input: HTMLInputElement, funInit: (val:number) => void }} */
-        const { input: inpSliderBlur, wrapper: wrapperSliderBlur } = await modBear.createSlider({
+        const { input: inpSliderBlur, container: wrapperSliderBlur } = await modBear.createSlider({
             min: 0,
             max: 5,
             value: 0,
@@ -2412,7 +2415,8 @@ export class CustomRenderer4jsMind {
 
             ctrlsSliders[pathShEtc] = objSli;
             // debugger;
-            eltCont.appendChild(objSli.wrapper);
+            // eltCont.appendChild(objSli.wrapper);
+            eltCont.appendChild(objSli.container);
         }
         /////////////////////////////////////
 

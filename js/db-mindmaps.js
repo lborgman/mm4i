@@ -11,6 +11,21 @@ const useLocalStorage = false;
 const idbStoreMm = "mindmaps";
 let strPrefix = "jsmindmap-";
 
+/**
+ * @typedef {Object} StoredMindmap
+ * @property {string} [key]
+ * @property {string} [format]
+ * @property {*} data
+ * @property {{name:string, [key:string]: *}} meta
+ * @property {boolean} [isSavedBookmark]
+ */
+
+/**
+ * @typedef {Object} FullDisplayState
+ * @property {StoredMindmap} objMindStored
+ */
+
+/** @param {string} prefix */
 export function setDBprefix(prefix) {
     strPrefix = prefix;
     console.warn("setDBprefix", prefix);
@@ -31,13 +46,15 @@ export async function DBgetAllMindmaps() {
         return all;
     } else {
         // return modIdbCmn.getAll(idbStoreMm);
+        /** @type {StoredMindmap[]} */
         const allRecs = await modIdbCmn.getAll(idbStoreMm);
         const allMindmaps = allRecs.filter(rec => {
             const key = rec.key;
-            return key.search("-bookmark-") == -1;
+            return key !== undefined && key.search("-bookmark-") == -1;
         });
         return allMindmaps.map(jsmindmap => {
             const key = jsmindmap.key;
+            if (key === undefined) throw Error("Stored mindmap has no key");
             return { key, jsmindmap };
         });
     }
@@ -52,6 +69,7 @@ export async function DBgetAllMindmaps() {
  * @param {string|undefined} privacy - "private" or "public", use this as privacy if given
  * @returns {Promise<any>} 
  */
+/** @param {string} keyName @param {StoredMindmap} jsMindMap @param {string|undefined} lastUpdated @param {string|undefined} lastSynced @param {string|undefined} privacy */
 export async function DBsetMindmap(keyName, jsMindMap, lastUpdated, lastSynced, privacy) {
     if (!jsMindMap.key) {
         debugger; // eslint-disable-line no-debugger
@@ -80,6 +98,7 @@ export async function DBsetMindmap(keyName, jsMindMap, lastUpdated, lastSynced, 
  * @returns {Object} - parts of meta.name
  * @throws {Error} if jsMindMap.meta.name is not defined
  */
+/** @param {StoredMindmap} jsMindMap */
 export function getMindmapMetaParts(jsMindMap) {
     if (!jsMindMap || !jsMindMap.meta || !jsMindMap.meta.name) {
         console.error("jsMindMap.meta.name is not defined", jsMindMap);
@@ -90,6 +109,7 @@ export function getMindmapMetaParts(jsMindMap) {
     return { key, lastUpdated, lastSynced, privacy };
 }
 
+/** @param {string} key */
 export async function DBgetMindmap(key) {
     if (useLocalStorage) {
         // throw Error("new obj.meta.name format not implemented yet for localStorage");
@@ -103,6 +123,7 @@ export async function DBgetMindmap(key) {
         return obj;
     }
 }
+/** @param {string} key */
 export async function DBremoveMindmap(key) {
     if (useLocalStorage) {
         const lsKey = strPrefix + key;
@@ -119,9 +140,11 @@ export async function DBremoveMindmap(key) {
  * @param {string} where 
  * @param {string[]|undefined} arrMayMiss 
  */
+/** @param {StoredMindmap} obj @param {string} where @param {string[]|undefined} arrMayMiss */
 async function DBcheckIsMMformatStored(obj, where, arrMayMiss) {
     const tofWhere = typeof where;
     if (tofWhere != "string") throw Error(`where should be string, is "${tofWhere}`);
+    /** @param {*} what */
     const throwErr = (what) => {
         const msg = `(DBcheckIsMmformatStored) ${where}: ${what}`;
         console.error(msg);
@@ -149,6 +172,7 @@ async function DBcheckIsMMformatStored(obj, where, arrMayMiss) {
  * @param {Object} fullDisplayState
  * @returns {Promise<any>} 
  */
+/** @param {string} keyName @param {string} bookmarkName @param {FullDisplayState} fullDisplayState */
 export async function DBsetMindmapBookmark(keyName, bookmarkName, fullDisplayState) {
     const jsMindMap = fullDisplayState.objMindStored;
     const metaName = jsMindMap.meta.name;
@@ -161,14 +185,17 @@ export async function DBsetMindmapBookmark(keyName, bookmarkName, fullDisplaySta
     return await modIdbCmn.setDbKey(idbStoreMm, keyBookmark, fullDisplayState);
 }
 // dbgetallmindmaps
+/** @param {string} keyName */
 export async function DBgetAllMindmapBookmarks(keyName) {
+    /** @type {StoredMindmap[]} */
     const allRecs = await modIdbCmn.getAll(idbStoreMm);
     const allBookmarks = allRecs.filter(rec => {
         const key = rec.key;
-        return key.search(`${keyName}-bookmark-`) > -1;
+        return key !== undefined && key.search(`${keyName}-bookmark-`) > -1;
     });
     return allBookmarks.map(jsmindmap => {
         const keyBookmark = jsmindmap.key;
+        if (keyBookmark === undefined) throw Error("Stored bookmark has no key");
         // debugger;
         const pos = keyBookmark.search("-bookmark-");
         const bmName = keyBookmark.slice(pos + "-bookmark-".length);
@@ -177,6 +204,7 @@ export async function DBgetAllMindmapBookmarks(keyName) {
     });
 }
 
+/** @param {string} key */
 export async function DBremoveMindmapBookmark(key) {
     return await modIdbCmn.deleteDbKey(idbStoreMm, key);
 }
