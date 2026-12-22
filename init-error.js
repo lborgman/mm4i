@@ -1,4 +1,4 @@
-// @ts-check
+// ts-check
 const INIT_ERROR_VER = "0.1.7";
 
 /** @global */

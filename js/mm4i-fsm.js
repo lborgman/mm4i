@@ -89,7 +89,9 @@ state c_Zoom       : { background-color: lightgray; };
 
 // const arrEvents = [... new Set(fsmDeclaration.matchAll(/'([^']*?)'/g).map(m => m[1]))].sort();
 const arrEvents = [... new Set(fsmDeclaration.matchAll(/'([^']*?)'/g))].map(m => m[1]).sort();
+/** @param {string} str * @returns {boolean} */
 export function isEvent(str) { return arrEvents.includes(str); }
+/** @param {string} str * @returns {void} @throws {Error} */
 export function checkIsEvent(str) {
     if (!isEvent(str)) {
         const state = fsm.state();
@@ -100,7 +102,9 @@ export function checkIsEvent(str) {
 // const arrStates = [... new Set( fsmDeclaration.matchAll(/(?:=>|ms)\s+([^']*?);/g).map(m => m[1]) ) ].sort();
 const arrStates = [... new Set(fsmDeclaration.matchAll(/=>\s+(\S+?)\s*;/g))].map(m => m[1]).sort();
 
+/** @param {string} str * @returns {boolean} */
 export function isState(str) { return arrStates.includes(str); }
+/** @param {string} str * @returns {void} @throws {Error} */
 export function checkIsState(str) { if (!isState(str)) throw Error(`Unknown fsm state: ${str}`); }
 
 export const fsm = modJssm.sm(fsmDeclaration.split("\\n"));
@@ -112,6 +116,10 @@ export const fsm = modJssm.sm(fsmDeclaration.split("\\n"));
 // export function setActionDownHandler(fun) { eventDownHandler = fun; }
 // export function setActionUpHandler(fun) { eventUpHandler = fun; }
 
+/**
+ * @param {PointerEvent} evt 
+ * @returns {string}
+ */
 export function getPointerType(evt) {
     const pointerType = evt.pointerType;
     if (["mouse", "touch", "pen"].indexOf(pointerType) == -1) {
@@ -121,6 +129,9 @@ export function getPointerType(evt) {
     }
     return pointerType;
 }
+/**
+ * @param {HTMLDivElement} eltFsm
+ */
 export async function setupMMcontainers(eltFsm) {
     const modZoomMove = await importFc4i("zoom-move");
     // modZoomMove.setEltZoomMove(eltFsm);
@@ -134,8 +145,8 @@ export async function setupMMcontainers(eltFsm) {
     if (!eltInner.classList.contains("jsmind-inner")) throw Error("not .jsmind-inner");
     if (eltInner.tagName !== "DIV") throw Error("not DIV");
 
-    const eltContainer = eltInner.parentElement.parentElement;
-    if (eltContainer.id != "jsmind_container") throw Error("not #jsmind_container");
+    const eltContainer = eltInner.parentElement?.parentElement;
+    if (eltContainer?.id != "jsmind_container") throw Error("not #jsmind_container");
 
 
     // We need another layer to handle zoom/move:
@@ -143,16 +154,20 @@ export async function setupMMcontainers(eltFsm) {
 
 
 
-    const eltJmnodes = eltInner.querySelector("jmnodes");
-    const eltSvg = eltInner.querySelector("svg.jsmind");
+    const eltJmnodes = /** @type {HTMLElement|null} */ (eltInner.querySelector("jmnodes"));
+    if (!eltJmnodes) throw Error("did not find jmnodes");
+    const eltSvg = /** @type {SVGSVGElement|null} */ (eltInner.querySelector("svg.jsmind"));
+    if (!eltSvg) throw Error("did not find svg.jsmind");
 
     eltJmnodes.style.position = "static";
     eltSvg.style.position = "static";
     eltSvg.style.pointerEvents = "none";
 
+    const eltJmnodesForSizing = eltJmnodes;
+    const eltSvgForSizing = eltSvg;
     function adjustToSvgSize() {
         console.log({ eltContainer });
-        const svgBox = eltSvg.getBBox();
+        const svgBox = eltSvgForSizing.getBBox();
         const W = svgBox.width;
         const H = svgBox.height;
         const x = svgBox.x;
@@ -161,12 +176,12 @@ export async function setupMMcontainers(eltFsm) {
         // eltSvg.setAttribute("height", H);
         // eltSvg.setAttribute("x", x);
         // eltSvg.setAttribute("y", y);
-        eltSvg.setAttribute("viewBox", `${x} ${y} ${W} ${H}`);
+        eltSvgForSizing.setAttribute("viewBox", `${x} ${y} ${W} ${H}`);
 
-        eltSvg.style.width = `${W}px`;
-        eltSvg.style.height = `${H}px`;
-        eltJmnodes.style.width = `${W}px`;
-        eltJmnodes.style.height = `${H}px`;
+        eltSvgForSizing.style.width = `${W}px`;
+        eltSvgForSizing.style.height = `${H}px`;
+        eltJmnodesForSizing.style.width = `${W}px`;
+        eltJmnodesForSizing.style.height = `${H}px`;
         // eltInner.style.width = `${svgW}px`;
         // eltInner.style.height = `${svgH}px`;
     }
@@ -180,6 +195,7 @@ export async function setupMMcontainers(eltFsm) {
     // addDebugEtc = confirm("addDebugEtc");
     if (addDebugEtc) {
         // https://www.magicpattern.design/tools/css-backgrounds
+        /** @param {string} strCSS @param {HTMLElement|SVGElement} toElement */
         const applyCSS = (strCSS, toElement) => {
             const rows = strCSS.split(/;\s*(?:$|\n)/)
                 .map(s => s.trim())
@@ -192,11 +208,12 @@ export async function setupMMcontainers(eltFsm) {
                 if (!m) throw Error(`No match: ${row}`);
                 const prop = m[1];
                 const val = m[2];
-                toElement.style[prop] = val;
+                toElement.style.setProperty(prop, val);
             });
         }
+        /** @param {string} strCssPattern @param {HTMLElement|SVGElement} toElement */
         const applyPattern = (strCssPattern, toElement) => {
-            toElement.backgroundColor = "";
+            toElement.style.backgroundColor = "";
             applyCSS(strCssPattern, toElement);
         }
 
@@ -274,6 +291,7 @@ outline: 4px groove ${F};
     // return; // FIX-ME:
 }
 
+/** @param {HTMLElement} eltFsm */
 export async function setupFsmListeners(eltFsm) {
     // await setupMMcontainers(eltFsm);
 
@@ -309,7 +327,7 @@ export async function setupFsmListeners(eltFsm) {
         //   event.currentTarget: Refers to the element to which the event handler is attached.
         const target = evt.target;
         // const target = evt.currentTarget;
-        if (!eltFsm.contains(target)) return;
+        if (!(target instanceof Element) || !eltFsm.contains(target)) return;
 
 
         ////// FIX-ME: Not sure this will work!
@@ -341,10 +359,11 @@ export async function setupFsmListeners(eltFsm) {
     eltFsm.addEventListener("pointerup", evt => {
         // console.log("eltFsm, pointerup", evt);
         const target = evt.target;
-        if (!eltFsm.contains(target)) return;
+        if (!(target instanceof Element) || !eltFsm.contains(target)) return;
         const action = "up";
         actionWithErrorCheck(action);
     }, { passive: true });
+    /** @param {string} action @param {*} [data] */
     function actionWithErrorCheck(action, data) {
         checkIsEvent(action);
         const state = fsm.state();

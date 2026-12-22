@@ -578,7 +578,7 @@ export class CustomRenderer4jsMind {
                     initBgMmTab();
                     break;
                 case 3:
-                    activateLineTab();
+                    void activateLineTab();
                     break;
                 default:
                     throw Error(`Activation code missing for tab, idx=${idx} `);
@@ -618,11 +618,11 @@ export class CustomRenderer4jsMind {
         // debugger;
         const funRetVal = async () => {
             return await new Promise(resolve => {
-                btnCancelMm.addEventListener("click", /** @param {Event} evt */(evt) => {
+                btnCancelMm.addEventListener("click", /** @param {Event} _evt */(_evt) => {
                     resolve(false);
                     modBasic.closeMyDialog(btnCancelMm);
                 });
-                btnSaveMm.addEventListener("click",/** @param {Event} evt */ evt => {
+                btnSaveMm.addEventListener("click",/** @param {Event} _evt */ _evt => {
                     resolve(true);
                     modBasic.closeMyDialog(btnSaveMm);
                 });
@@ -1049,7 +1049,7 @@ export class CustomRenderer4jsMind {
             // return; // No setup needed with new UI slider
             if (borderTabwasSetup) return;
             borderTabwasSetup = true;
-            addSliBorderWidth();
+            void addSliBorderWidth();
         }
         function activateBorderTab() {
             // FIX-ME:
@@ -1119,7 +1119,7 @@ export class CustomRenderer4jsMind {
                         // inpBlur.value = blurVal;
                         sliderBlur.set(blurVal);
 
-                        (async () => {
+                        void (async () => {
                             // debugger;
                             const objTextImage = await modColorTools.getDataForTextOnImage(objectUrl);
                             console.log({ objTextImage });
@@ -1413,13 +1413,13 @@ export class CustomRenderer4jsMind {
         inpBgColor.addEventListener("input", () => {
             currentShapeEtc.temp.bgColor = inpBgColor.value;
             onAnyCtrlChangeNode();
-            checkColorContrast();
+            void checkColorContrast();
         });
         inpFgColor.addEventListener("input", () => {
             currentShapeEtc.temp.fgColor = inpFgColor.value;
             onAnyCtrlChangeNode();
             eltCopied.style.color = inpFgColor.value;
-            checkColorContrast();
+            void checkColorContrast();
         });
         const pContrast = mkElt("p");
         async function checkColorContrast() {
@@ -1603,7 +1603,7 @@ export class CustomRenderer4jsMind {
             // false;
         });
         // debugger;
-        inpSliderBlur.addEventListener("change", evt => { onSliderChange(evt); });
+        inpSliderBlur.addEventListener("change", evt => { void onSliderChange(evt); });
         inpSliderBlur.addEventListener("input", evt => { onSliderInput(evt); });
 
         // const sliderBlur = slider;
@@ -2368,10 +2368,12 @@ export class CustomRenderer4jsMind {
             });
             inpColor.style.position = "static";
             return inpColor;
+            /*
             const lbl = mkElt("label", { class: "specify-border-detail" }, [
                 "Color: ", inpColor
             ]);
             return lbl;
+            */
         }
 
         async function mkSlider4shapeEtc(pathShEtc, eltCont, min, max, defaultVal, step, title, funChgThis) {
@@ -2445,21 +2447,21 @@ export class CustomRenderer4jsMind {
             switch (idx) {
                 case 0:
                     checkTabname("Topic");
-                    activateTopicTab();
+                    void activateTopicTab();
                     break;
                 case 1:
                     checkTabname("Notes");
-                    activateNotesTab();
+                    void activateNotesTab();
                     break;
-                case 1:
-                    checkTabname("Notes");
-                    break;
+                // case 1:
+                //     checkTabname("Notes");
+                //     break;
                 case 2:
                     checkTabname("Shapes");
                     break;
-                case 2:
-                    checkTabname("Shapes");
-                    break;
+                // case 2:
+                //     checkTabname("Shapes");
+                //     break;
                 case 3:
                     checkTabname("Border");
                     activateBorderTab();
@@ -2590,7 +2592,7 @@ export class CustomRenderer4jsMind {
 
             thumb.setPointerCapture(evts.pointerId);
             thumb.onpointermove = onThumbMove;
-            thumb.onpointerup = evts => {
+            thumb.onpointerup = (_evts) => {
                 // console.log("onpointerup", { evts });
                 thumb.onpointermove = null;
                 thumb.onpointerup = null;
@@ -2792,14 +2794,16 @@ export class CustomRenderer4jsMind {
 
 export function addJmnodeBgAndText(eltJmnode) {
     console.warn("Add bg and text called");
-    debugger; // eslint-disable-line no-debugger
+    debugger; 
     return;
+    /*
     const eltTxt = mkElt("div", { class: "jmnode-text" });
     eltTxt.classList.add("multiline-ellipsis");
     const eltBg = mkElt("div", { class: "jmnode-bg" });
     eltJmnode.insertBefore(eltTxt, eltJmnode.firstElementChild);
     eltJmnode.insertBefore(eltBg, eltJmnode.firstElementChild);
     return { eltTxt, eltBg };
+    */
 }
 
 
@@ -2983,21 +2987,22 @@ function cssTxt2keyVal(cssTxt) {
 }
 
 
-createOurCustomRenderer();
+void createOurCustomRenderer();
 
 
 
+/*
 forCoverage();
 function forCoverage() {
     return;
-    const r = new CustomRenderer4jsMind();
-    console.log(r);
+    // const r = new CustomRenderer4jsMind();
+    // console.log(r);
 }
+*/
 
 function mkSliderInContainer(eltCont, min, max, now, step, label, onChange, onInput, disable) {
     // let sli = eltCont.querySelector("div.mdc-slider");
     let sli = eltCont.querySelector("input[type=range]");
-    // debugger;
     let input, wrapper;
     if (!sli) {
         try {

@@ -61,7 +61,7 @@ export async function getJmDisplayed() {
 async function dbSaveMe(actionTopic) {
     const jmDisplayed = await getJmDisplayed();
     // console.warn("%cdbSaveMe", "font-size:20px", { actionTopic, jmDisplayed });
-    DBsaveNowMindmapPlusUndoRedo(jmDisplayed, actionTopic);
+    void DBsaveNowMindmapPlusUndoRedo(jmDisplayed, actionTopic);
 }
 const ObjDebounceSaveMindmap = {
     callback: dbSaveMe,

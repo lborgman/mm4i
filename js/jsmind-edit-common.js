@@ -1398,6 +1398,12 @@ async function displayMindMap(mind) {
         if (onlyNice) return nice;
         return `${nice} (${evt_type})`;
     }
+    /**
+     * 
+     * @param {string} operation_type 
+     * @param {string} operation_node_id 
+     * param {*} datadata 
+     */
     async function checkOperationOnNode(operation_type, operation_node_id, datadata) {
         // console.log("checkOpOnNode", { operation_type, operation_node_id, jm_operation: jmDisplayed, datadata });
         switch (operation_type) {
@@ -1448,6 +1454,7 @@ async function displayMindMap(mind) {
     return jm;
 }
 
+/** @type {string|undefined} */
 let topic4undoRedo;
 export function getTopic4undoRedo() {
     if (topic4undoRedo == undefined) {
@@ -1458,6 +1465,9 @@ export function getTopic4undoRedo() {
     topic4undoRedo = undefined;
     return topic;
 }
+/**
+ * @param {string} topic 
+ */
 export function setTopic4undoRedo(topic) {
     // if (topic4undoRedo != undefined) throw Error(`topic4undoRedo != undefined`);
     topic4undoRedo = topic;
@@ -1639,7 +1649,7 @@ export async function pageSetup() {
             ])
             await modMdc.mkMDCdialogConfirm(body, "Close");
             // debugger; // eslint-disable-line no-debugger
-            dialogMindMaps();
+            void dialogMindMaps();
             return;
         } else {
             addShareMarker();
@@ -1772,7 +1782,7 @@ export async function pageSetup() {
     divHits.classList.add("display-none");
     divSearchInputs.appendChild(divHits);
 
-    addJsmindButtons();
+    void addJsmindButtons();
 
     async function addJsmindButtons() {
         if (!jsMindContainer) { throw Error(`jsMindContainer is null`) };
@@ -1824,7 +1834,7 @@ export async function pageSetup() {
                 // @ts-ignore
                 const strSearch = inpSearch.value.trim();
                 if (strSearch.length > 0) {
-                    restartJsmindSearch();
+                    void restartJsmindSearch();
                 }
                 // }
             } else {
@@ -1888,7 +1898,7 @@ export async function pageSetup() {
 
 
         inpSearch.addEventListener("input", () => {
-            restartJsmindSearch();
+            void restartJsmindSearch();
         })
         divJsmindSearch.appendChild(divSearchInputs);
     }
