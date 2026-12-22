@@ -151,10 +151,13 @@ export function wait4mutations(elt, ms, observeWhat, msMaxWait) {
     const msTimer = ms || 10;
     observeWhat = observeWhat || { attributes: true, characterData: true, childList: true, subtree: true, };
     return new Promise(resolve => {
+        /** @type {ReturnType<typeof setTimeout>|undefined} */
         let tmr;
+        /** @type {MutationObserver|undefined} */
         let mu;
         let nMu = 0;
         const now = Date.now();
+        /** @param {*} val */
         function fin(val) { resolve(val); mu?.disconnect(); }
         function restartTimer() {
             clearTimeout(tmr);
@@ -368,6 +371,7 @@ function isAndroidWebView() {
 
 // let thisIsNetworkTrouble;
 window["alertError"] = alertError;
+/** @param {string} msg @param {*} e */
 function alertError(msg, e) {
     console.log("alertError", msg, e);
     console.log("e.thisIsNetWorkTrouble", e.thisIsNetworkTrouble);
@@ -386,6 +390,7 @@ function alertError(msg, e) {
         alertRealError(msg, errObj);
     }
 }
+/** @param {string} msg @param {*} e */
 function alertNetworkTrouble(msg, e) {
     const id = "the-alert-network-trouble";
     if (document.getElementById(id)) return;
@@ -417,6 +422,7 @@ function alertNetworkTrouble(msg, e) {
     popupDialog(title, body);
 }
 
+/** @param {string} msg @param {*} e */
 function alertRealError(msg, e) {
     window.onbeforeunload = () => false;
     addTraceError("alertError", msg, e);
@@ -527,7 +533,7 @@ function alertRealError(msg, e) {
             }
         }
     } catch (e) {
-        const errMsg = e instanceof Error ? e.message : e.toString();
+        const errMsg = e instanceof Error ? e.message : String(e);
         contextStr += "\n* Error checking logged in: " + errMsg;
     }
 
@@ -636,6 +642,7 @@ function alertRealError(msg, e) {
 
 }
 
+/** @param {*} e */
 function alertForError(e) {
     console.warn("alertForError", e);
     alertError("error", e);
@@ -698,6 +705,7 @@ function addLittleLogger() {
 
 ///////////////////////////////////////
 /// Also encode parenthesis. There seem to be a bug in Android 7 that requires this.
+/** @param {string} urlEncoded */
 function alsoEncodeParenthesis(urlEncoded) {
     let str = urlEncoded.replace(/\(/g, "%28");
     str = str.replace(/\)/g, "%29");
@@ -707,6 +715,7 @@ function alsoEncodeParenthesis(urlEncoded) {
 
 ////////////////////////////////////////
 //// Automatic issue creation
+/** @param {string=} title @param {string=} msg */
 function submitGetURL4IssueToGitHub(title, msg) {
     let url = "https://github.com/lborgman/easy-cap-ed/issues/new?";
     title = title || "title";
@@ -719,6 +728,7 @@ function submitGetURL4IssueToGitHub(title, msg) {
         "\n\n### Error Popup Message in EasyCapEd (automatically copied)\n";
     body += msg || "actual body";
 
+    /** @type {{[key: string]: string}} */
     let params = {
         // template: "ISSUE_TEMPLATE",
         body: body,
@@ -780,6 +790,7 @@ export function makeDisplayableUrl(url) {
     return hostPart + "?" + urlParams.toString();
 }
 
+/** @param {any} obj */
 export function removeTokensFromObject(obj) {
     const keys = Object.keys(obj)
     for (const key of keys) {
@@ -832,6 +843,7 @@ export function removeTokensFromObject(obj) {
 // });
 
 // throw Error("testing error...");
+/** @type {Object|null} */
 var theFirebaseCurrentUser = null;
 // var theFirebaseCurrentUserEmail;
 
@@ -839,6 +851,7 @@ var theFirebaseCurrentUser = null;
 */
 const traceHelper = [];
 const traceStart = Date.now();
+/** @param {boolean} isError @param {*[]} trace */
 const addTraceDoIt = function (isError, trace) {
     const ms = Date.now() - traceStart;
     trace.unshift(ms);
@@ -855,6 +868,7 @@ function addTrace(...trace) {
 addTraceDoIt(false, trace);
 }
 */
+/** @param {...*} trace */
 function addTraceError(...trace) {
     const errTrace = ["** ERROR **"].concat(trace);
     addTraceDoIt(true, errTrace);
@@ -881,6 +895,7 @@ function mkJsonType(obj) {
 }
 */
 
+/** @param {string} title @param {HTMLElement|Node|string} body @param {string=} severity */
 async function popupDialog(title, body, severity) {
     // const hasDialog = Object.getOwnPropertyNames(window).includes("HTMLDialogElement");
     // Use dialog as fallback
