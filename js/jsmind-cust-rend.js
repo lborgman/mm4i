@@ -28,6 +28,7 @@ const modToastUIhelpers = await importFc4i("toast-ui-helpers");
 
 
 
+/** @type {CustomRenderer4jsMind|undefined} */
 let theCustomRenderer;
 
 /**
@@ -44,6 +45,7 @@ function checkType(variable, wantType) {
 
 export class providerDetails {
     #name; #longName; #img; #getRec; #getRecLink;
+    /** @param {{name:string,longName:string,img:string,getRec:(node:*)=>*,getRecLink:(node:*)=>*}} providerRec */
     constructor(providerRec) {
         // console.warn("providerRec.constructor", providerRec);
         const len = Object.keys(providerRec).length;
@@ -73,6 +75,7 @@ export class providerDetails {
 }
 
 
+/** @param {{isroot:boolean,topic:string}} node */
 function mkNodeNotesPlaceholder(node) {
     if (node.isroot) {
         return `Enter your notes for node "${node.topic}". (Root node for this mindmap.)`;
@@ -81,6 +84,7 @@ function mkNodeNotesPlaceholder(node) {
 }
 
 export class CustomRenderer4jsMind {
+    /** @type {{[providerName:string]: {img:string}}} */
     #providers = {};
     // constructor(THEjmDisplayed, linkRendererImg)
     constructor() {
@@ -88,6 +92,7 @@ export class CustomRenderer4jsMind {
         // this.linkRendererImg = linkRendererImg;
     }
 
+    /** @param {*} jmDisplayed */
     setJm(jmDisplayed) { this.THEjmDisplayed = jmDisplayed; }
     getJm() { return this.THEjmDisplayed; }
     /** @param {object} jmOptions */
@@ -132,6 +137,7 @@ export class CustomRenderer4jsMind {
 
 
 
+    /** @param {string} providerName */
     getLinkRendererImage(providerName) {
         return this.#providers[providerName].img;
     }
@@ -236,7 +242,7 @@ export class CustomRenderer4jsMind {
 
         function activateThemesTab() {
             console.log("activateThemesTab");
-            const divThemeChoices = document.getElementById(idThemeChoices);
+            const divThemeChoices = /** @type {HTMLDivElement} */ (document.getElementById(idThemeChoices));
             void checkThemesContrast(divThemeChoices);
         }
         let allThemesContrastsChecked = false;
@@ -256,7 +262,7 @@ export class CustomRenderer4jsMind {
                         const fgJmColor = sJmnode.color;
                         // const bgJmColor = sJmnode.backgroundColor;
 
-                        const divBg = jmnode.querySelector("div.jmnode-bg");
+                        const divBg = /** @type {HTMLElement} */ (jmnode.querySelector("div.jmnode-bg"));
                         const sBg = getComputedStyle(divBg);
                         const fgBgColor = sBg.color;
                         const bgBgColor = sBg.backgroundColor;
@@ -267,16 +273,16 @@ export class CustomRenderer4jsMind {
 
                         const contrast = modContrast.colorContrast(fg, bg);
                         if (contrast < 3.0) {
-                            jmnode.classList.add(`low-theme-contrast`);
+                            /** @type {HTMLElement} */ (jmnode).classList.add(`low-theme-contrast`);
                             const msg = `${tit} low c (${contrast}): fg=="${fg}", bg=="${bg}"`;
                             console.log(msg);
                         }
                         if (markWithOutline) {
-                            if (contrast < 7) jmnode.style.outline = "1px dotted red";
-                            if (contrast < 4.5) jmnode.style.outline = "4px dotted red";
-                            if (contrast < 3.0) jmnode.style.outline = "6px dotted red";
-                            if (contrast < 2.5) jmnode.style.outline = "8px dotted red";
-                            if (contrast < 2.0) jmnode.style.outline = "10px dotted red";
+                            if (contrast < 7) /** @type {HTMLElement} */ (jmnode).style.outline = "1px dotted red";
+                            if (contrast < 4.5) /** @type {HTMLElement} */ (jmnode).style.outline = "4px dotted red";
+                            if (contrast < 3.0) /** @type {HTMLElement} */ (jmnode).style.outline = "6px dotted red";
+                            if (contrast < 2.5) /** @type {HTMLElement} */ (jmnode).style.outline = "8px dotted red";
+                            if (contrast < 2.0) /** @type {HTMLElement} */ (jmnode).style.outline = "10px dotted red";
                         }
                         // const fgHex = to6HexColor(fgColor);
                         const fgHex = modColorTools.standardizeColorTo6Hex(fgJmColor);
