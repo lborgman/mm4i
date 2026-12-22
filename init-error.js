@@ -204,7 +204,7 @@ window.mkElt = (() => {
 
 // https://stackoverflow.com/questions/61080783/handling-errors-in-async-event-handlers-in-javascript-in-the-web-browser
 /** @global */
-window.errorHandlerAsyncEvent = (() => {
+window.OLDerrorHandlerAsyncEvent = (() => {
     // Error handling with Async/Await in JS - ITNEXT
     // https://itnext.io/error-handling-with-async-await-in-js-26c3f20bc06a
     /**
@@ -212,7 +212,7 @@ window.errorHandlerAsyncEvent = (() => {
      * @param {function} asyncFun 
      * @returns 
      */
-    function errorHandlerAsyncEvent(asyncFun) {
+    function OLDerrorHandlerAsyncEvent(asyncFun) {
         return function (evt) {
             asyncFun(evt).catch(err => {
                 console.log("handler", err);
@@ -220,7 +220,7 @@ window.errorHandlerAsyncEvent = (() => {
             })
         }
     }
-    return errorHandlerAsyncEvent;
+    return OLDerrorHandlerAsyncEvent;
 })();
 
 /**

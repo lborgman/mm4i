@@ -4,7 +4,7 @@ window["logConsoleHereIs"](`here is mm4i-fsm.js, module,${MM4I_FSM_VER}`);
 if (document.currentScript) throw Error("import .currentScript"); // is module
 
 const importFc4i = window["importFc4i"];
-const errorHandlerAsyncEvent = window["errorHandlerAsyncEvent"];
+// const OLDerrorHandlerAsyncEvent = window["OLDerrorHandlerAsyncEvent"];
 
 const modJssm = await importFc4i("jssm");
 // const modJssm = undefined;
@@ -278,7 +278,7 @@ export async function setupFsmListeners(eltFsm) {
     // await setupMMcontainers(eltFsm);
 
 
-    eltFsm.addEventListener("touchstart", errorHandlerAsyncEvent(async evt => {
+    eltFsm.addEventListener("touchstart", async evt => {
         const touches = evt.touches;
         const changedTouches = evt.changedTouches;
         const len = touches.length;
@@ -288,7 +288,7 @@ export async function setupFsmListeners(eltFsm) {
         }
         console.log("eltFsm, touchstart", len, evt, "touches:", touches, "changed:", changedTouches);
         actionWithErrorCheck("start2", evt);
-    }));
+    });
     eltFsm.addEventListener("touchend", evt => {
         // const touches = evt.touches;
         // const changedTouches = evt.changedTouches;

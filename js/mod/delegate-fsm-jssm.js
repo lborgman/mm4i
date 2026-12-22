@@ -4,7 +4,7 @@ window["logConsoleHereIs"](`here is delegate-fsm-jssm.js, module,${DELEGATE_FSM_
 if (document.currentScript) throw Error("import .currentScript"); // is module
 
 const importFc4i = window["importFc4i"];
-const errorHandlerAsyncEvent = window["errorHandlerAsyncEvent"];
+// const OLDerrorHandlerAsyncEvent = window["OLDerrorHandlerAsyncEvent"];
 
 
 // export const a = {}; // FIX-ME:

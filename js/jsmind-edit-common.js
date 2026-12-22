@@ -6,7 +6,7 @@ if (document.currentScript) throw Error("import .currentScript"); // is module
 
 const importFc4i = window["importFc4i"];
 const mkElt = window["mkElt"];
-const errorHandlerAsyncEvent = window["errorHandlerAsyncEvent"];
+// const OLDerrorHandlerAsyncEvent = window["OLDerrorHandlerAsyncEvent"];
 
 // @ts-ignore
 const jsMind = window.jsMind;
@@ -25,6 +25,20 @@ const modLocalSettings = await importFc4i("local-settings");
 const settingSortMm = new modLocalSettings.LocalSetting("mm4i-", "sortmm", "Name");
 // console.log({ settingSortMm });
 // debugger;
+
+/**
+ * @param {string} iconName
+ * @param {string} [label]
+ * @returns {HTMLButtonElement}
+ */
+function mkIconButton(iconName, label = "") {
+    const icon = modBasic.mkMdcIcon(iconName) ;
+    const btn = modBear.createButton({
+        icon,
+        label
+    });
+    return btn;
+}
 
 
 const modMm4iFsm = await (async () => {
@@ -692,7 +706,7 @@ export async function applyShapeEtc(shapeEtc, eltJmnode) {
             }
 
             // const iconNotes = "summarize";
-            // const iconNotesBtn = modMdcOLD.mkMDCiconButton(iconNotes, "Show notes");
+            // const iconNotesBtn = modMdcOLD.OLDmkMDCiconButton(iconNotes, "Show notes");
             const eltIconNotes = mkElt("span", undefined, modBasic.mkMdcIcon("summarize"));
             eltIconNotes.style = `
                 display: flex;
@@ -724,13 +738,13 @@ export async function applyShapeEtc(shapeEtc, eltJmnode) {
             eltSpanNotes.classList.add("has-notes-mark");
             eltJmnode.appendChild(eltSpanNotes);
 
-            eltSpanNotes.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+            eltSpanNotes.addEventListener("click", async evt => {
                 if (window["using-mm4i-delegated-events"]) return;
                 evt.preventDefault();
                 evt.stopPropagation();
                 evt.stopImmediatePropagation();
                 editNotes(eltJmnode);
-            }));
+            });
         }
     }
 
@@ -762,7 +776,7 @@ export async function applyShapeEtc(shapeEtc, eltJmnode) {
             //    Try to get around it by a simple check...
             const oldAimg = eltJmnode.querySelector(`.jsmind-renderer-img`);
             if (!oldAimg) {
-                const iconBtn = modMdcOLD.mkMDCiconButton("", `Go to this item in ${provider} (3)`);
+                const iconBtn = modMdcOLD.OLDmkMDCiconButton("", `Go to this item in ${provider} (3)`);
                 const bgImg = renderer.getLinkRendererImage(provider);
                 iconBtn.style.backgroundImage = `url(${bgImg})`;
                 iconBtn.classList.add(clsIconButton);
@@ -775,7 +789,7 @@ export async function applyShapeEtc(shapeEtc, eltJmnode) {
     }
     if (!foundCustom) {
         if (nodeLink && nodeLink.length > 0) {
-            const iconBtn = modMdcOLD.mkMDCiconButton("link", "Visit web page");
+            const iconBtn = modMdcOLD.OLDmkMDCiconButton("link", "Visit web page");
             iconBtn.classList.add(clsIconButton);
             const eltA3 = mkElt("a", { href: nodeLink }, iconBtn);
             eltA3.classList.add("jsmind-plain-link");
@@ -1463,6 +1477,7 @@ export async function pageSetup() {
         const spText = searchParams.get("text");
 
         const btnInfoLinked = modMdc.mkMDCiconButton("info", "Show info about this mindmap", 40);
+        // const btnInfoLinked = modMdc.mkMDCiconButton("info", "Show info about this mindmap", 40);
         btnInfoLinked.style = ` border-radius: 50%; background-color: #fff4; `;
         btnInfoLinked.addEventListener("click", async evt => {
             evt.stopPropagation();
@@ -1500,7 +1515,8 @@ export async function pageSetup() {
                 const eltApp = mkElt("span", undefined, `"${appName}"`);
                 eltApp.style = ` display: inline-block; font-weight: bold; `;
 
-                const btnCopyUrl = modMdc.mkMDCbutton("Copy link", "raised");
+                // const btnCopyUrl = modMdcOLD.OLDmkMDCbutton("Copy link", "raised");
+                const btnCopyUrl = modBear.createButton({ label: "Copy link" });
                 btnCopyUrl.addEventListener("click", evt => {
                     evt.stopPropagation();
                     modTools.copyTextToClipboard(urlVisited);
@@ -1522,7 +1538,8 @@ export async function pageSetup() {
                 ]);
                 body.appendChild(divInApp);
             } else {
-                const btnSaveLinked = modMdc.mkMDCbutton("Save", "raised");
+                // const btnSaveLinked = modMdcOLD.OLDmkMDCbutton("Save", "raised");
+                const btnSaveLinked = modBear.createButton({ label: "Save" });
                 const divSaveLinked = mkElt("p", undefined, [
                     btnSaveLinked
                 ]);
@@ -1818,11 +1835,11 @@ export async function pageSetup() {
 
         const btnJsmindStair = modMdc.mkMDCiconButton("route", "Stair paths", 40);
         btnJsmindStair.id = "jsmind-stair-button";
-        btnJsmindStair.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+        btnJsmindStair.addEventListener("click", async evt => {
             evt.stopPropagation();
             const modStairs = await importFc4i("stairs");
             modStairs.dialogStairs();
-        }));
+        });
 
         // const btnSyncMm = modMdcOLD.mkMDCiconButton("sync_alt", "Sync mindmaps to your devices", 40);
         const btnSyncMm = modMdc.mkMDCiconButton("p2p", "Sync mindmap devices", 40);
@@ -2048,7 +2065,8 @@ export async function pageSetup() {
             divHits.textContent = "No search hits";
             return;
         }
-        const btnCurr = await modMdc.mkMDCbutton("wait");
+        // const btnCurr = await modMdcOLD.OLDmkMDCbutton("wait");
+        const btnCurr = modBear.createButton({ label: "wait" });
         btnCurr.addEventListener("click", () => {
             const num = getBtnCurrNum();
             selectHit(num);
@@ -2072,18 +2090,21 @@ export async function pageSetup() {
             return num;
         }
         function setBtnCurrNum(num) {
-            const eltTxt = btnCurr.querySelector(".mdc-button__label");
+            // const eltTxt = btnCurr.querySelector(".mdc-button__label");
+            const eltTxt = btnCurr.querySelector("span");
             eltTxt.textContent = `${num} (${arrIdHits.length})`;
             btnCurr.title = `Select hit ${num}`;
         }
-        const btnPrev = await modMdc.mkMDCbutton("<");
+        // const btnPrev = await modMdcOLD.OLDmkMDCbutton("<");
+        const btnPrev = modBear.createButton({ label: "<" });
         btnPrev.title = "Select previous hit";
         btnPrev.addEventListener("click", () => {
             let nextNum = getBtnCurrNum() - 1;
             if (nextNum < 1) nextNum = arrIdHits.length;
             setHitTo(nextNum);
         });
-        const btnNext = await modMdc.mkMDCbutton(">");
+        // const btnNext = await modMdcOLD.OLDmkMDCbutton(">");
+        const btnNext = modBear.createButton({ label: ">" });
         btnNext.title = "Select next hit";
         btnNext.addEventListener("click", () => {
             let nextNum = getBtnCurrNum() + 1;
@@ -2354,13 +2375,13 @@ export async function pageSetup() {
             const dlg = await modMdc.mkMDCdialog(body, eltActions);
             // function closeDialog() { dlg.mdc.close(); }
             const res = await new Promise((resolve) => {
-                dlg.dom.addEventListener("MDCDialog:closed", errorHandlerAsyncEvent(async _evt => {
+                dlg.dom.addEventListener("MDCDialog:closed", async _evt => {
                     // const action = evt.detail.action;
                     const topic = inpTopic.value.trim();
                     const result = topic.length > 0;
                     // console.log({ action, result });
                     resolve(result);
-                }));
+                });
             });
             // console.log({ res });
             if (!res) return;
@@ -3126,7 +3147,7 @@ async function dialogMindMaps(info, arrMindmapsHits, provider) {
             // https://stackoverflow.com/questions/43033988/es6-decide-if-object-or-promise
             const topic = await Promise.resolve(m.topic);
             const btnDelete = await modMdc.mkMDCiconButton("delete_forever", "Delete mindmap");
-            btnDelete.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+            btnDelete.addEventListener("click", async evt => {
                 evt.stopPropagation();
                 const eltQdelete = mkElt("span", undefined, ["Delete mindmap ", mkElt("b", undefined, topic), "?"]);
                 const body = mkElt("div", undefined, [
@@ -3147,7 +3168,7 @@ async function dialogMindMaps(info, arrMindmapsHits, provider) {
                     dbMindmaps.DBremoveMindmap(m.key);
                     setTimeout(() => eltLi.remove(), 1000);
                 }
-            }));
+            });
 
             const eltA = funMkEltLinkMindmap(topic, m.key, m.hits, provider);
 
@@ -3167,12 +3188,14 @@ async function dialogMindMaps(info, arrMindmapsHits, provider) {
 
     if (showNew) {
         const liNew = modMdc.mkMDCmenuItem("New mindmap");
-        liNew.addEventListener("click", errorHandlerAsyncEvent(async () => {
+        liNew.addEventListener("click", async () => {
             await modMMhelpers.createAndShowNewMindmap();
-        }));
+        });
 
-        const eltIconSort = modMdc.mkMDCicon("sort");
-        const btnSortMm = modMdc.mkMDCbutton("", undefined, eltIconSort);
+        // const eltIconSort = modMdcOLD.mkMDCicon("sort");
+        const eltIconSort = modBasic.mkMDCicon("sort");
+        // const btnSortMm = modMdcOLD.OLDmkMDCbutton("", undefined, eltIconSort);
+        const btnSortMm = modBear.createButton({ icon: eltIconSort });
         btnSortMm.title = "Sort";
         btnSortMm.style.height = "40px";
         btnSortMm.style.aspectRatio = "1 / 1";
@@ -3543,7 +3566,7 @@ async function showDebugJssmState(currState) {
     elt.style.pointerEvents = "all";
     elt.title = "Click to show fsm jssm";
     elt.asked = "no";
-    elt.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+    elt.addEventListener("click", async evt => {
         evt.preventDefault();
         evt.stopPropagation();
         evt.stopImmediatePropagation();
@@ -3634,7 +3657,7 @@ async function showDebugJssmState(currState) {
                 window.open(url.href, "fsm-graph");
             }
         }
-    }));
+    });
 }
 let winProxyDotsViz;
 

@@ -4,7 +4,7 @@ window["logConsoleHereIs"](`here is tools.js, module, ${TOOLS_VER}`);
 if (document.currentScript) { throw "tools.js is not loaded as module"; }
 
 const mkElt = window["mkElt"];
-// const errorHandlerAsyncEvent = window["errorHandlerAsyncEvent"];
+// const OLDerrorHandlerAsyncEvent = window["OLDerrorHandlerAsyncEvent"];
 const importFc4i = window["importFc4i"];
 
 const NCBI_TOOL_NAME = 'MM4I';
@@ -897,7 +897,7 @@ async function popupDialog(title, body, severity) {
                         const styleUpdate = "background:black; color:white; padding:10px; display: none;";
                         const divUpdate = mkElt("div", { style: styleUpdate }, ["Update available ", btnUpdate]);
                         body.insertBefore(divUpdate, body.firstElementChild)
-                        btnUpdate.addEventListener("click", errorHandlerAsyncEvent(async () => {
+                        btnUpdate.addEventListener("click", OLDerrorHandlerAsyncEvent(async () => {
                             modPwa.updateNow();
                         }));
                         // if (modPwa.hasUpdate())
@@ -3762,10 +3762,10 @@ export async function dialogUnblockerAPIkey(unblockData) {
         const dlg = await modMdcOLD.mkMDCdialog(body, eltActions);
         const txt = await new Promise((resolve) => {
             /*
-            dlg.dom.addEventListener("MDCDialog:closing", errorHandlerAsyncEvent(async (evt) => {
+            dlg.dom.addEventListener("MDCDialog:closing", OLDerrorHandlerAsyncEvent(async (evt) => {
             }));
             * /
-            dlg.dom.addEventListener("MDCDialog:closed", errorHandlerAsyncEvent(async evt => {
+            dlg.dom.addEventListener("MDCDialog:closed", OLDerrorHandlerAsyncEvent(async evt => {
                 const action = evt.detail.action;
                 switch (action) {
                     case "call-ai":
@@ -3812,7 +3812,7 @@ export async function dialogUnblockerAPIkey(unblockData) {
     const eltActions = modMdcOLD.mkMDCdialogActions(arrBtns);
     dlgOuter = await modMdcOLD.mkMDCdialog(body, eltActions);
     return await new Promise((resolve) => {
-        dlgOuter.dom.addEventListener("MDCDialog:closed", errorHandlerAsyncEvent(async evt => {
+        dlgOuter.dom.addEventListener("MDCDialog:closed", OLDerrorHandlerAsyncEvent(async evt => {
             if (clipboardText) {
                 console.log("BEFORE resolve cliboardText");
                 resolve(clipboardText);

@@ -277,11 +277,11 @@ export async function mkImageCard(blob, extraClass, debugInfo) {
     });
 
     btnDeleteImage.classList.add("image-delete");
-    btnDeleteImage.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+    btnDeleteImage.addEventListener("click", async evt => {
         // FIX-ME: ask
         eltImg.remove();
         // if (funCheckSave) funCheckSave();
-    }));
+    });
     eltImg.appendChild(btnDeleteImage);
     if (debugInfo) {
         eltImg.style.position = "relative"

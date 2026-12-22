@@ -7,7 +7,7 @@ if (document.currentScript) { throw "mm4i-replication.js is not loaded as module
 
 
 const mkElt = window["mkElt"];
-const errorHandlerAsyncEvent = window["errorHandlerAsyncEvent"];
+// const OLDerrorHandlerAsyncEvent = window["OLDerrorHandlerAsyncEvent"];
 const importFc4i = window["importFc4i"];
 
 
@@ -17,6 +17,7 @@ const secretKeyMinLength = 8;
 
 const modTools = await importFc4i("toolsJs");
 const modMdc = await importFc4i("util-mdc");
+const modBear = await importFc4i("bear-html");
 
 // @ts-ignore
 /** @type { import('../js/mod/local-settings.js') } */
@@ -212,11 +213,11 @@ async function dialogScanningQR() {
     const eltActions = modMdc.mkMDCdialogActions([btnClose]);
     const dlg = await modMdc.mkMDCdialog(body, eltActions);
     new Promise((resolve) => {
-        dlg.dom.addEventListener("MDCDialog:closed", errorHandlerAsyncEvent(async _evt => {
+        dlg.dom.addEventListener("MDCDialog:closed", async _evt => {
             // const action = evt.detail.action;
             qrScanner.stop();
             resolve(undefined);
-        }));
+        });
     });
 
     const modQRScan = await importFc4i("qr-scanner");
@@ -264,7 +265,8 @@ async function dialogMyQR() {
     // debugger;
     const canvas = mkElt("canvas", { id: "mm4i-qrcode" });
     await modQR.toCanvas(canvas, ["mm4i", peerjsId, secretKey, routingKey].join("\n"));
-    const btnScanQR = modMdc.mkMDCbutton("Scan peer QR code", "raised");
+    // const btnScanQR = modMdcOLD.OLDmkMDCbutton("Scan peer QR code", "raised");
+    const btnScanQR = modBear.createButton({label:"Scan peer QR code"});
     btnScanQR.addEventListener("click", async (evt) => {
         evt.stopPropagation();
         dialogScanningQR();
@@ -1637,10 +1639,10 @@ async function dialogSyncPeers() {
     // eltDialog.style.minWidth = "310px";
     eltDialog.style.width = "310px";
     return await new Promise((resolve) => {
-        dlg.dom.addEventListener("MDCDialog:closed", errorHandlerAsyncEvent(async _evt => {
+        dlg.dom.addEventListener("MDCDialog:closed", async _evt => {
             finishPeer();
             resolve(undefined);
-        }));
+        });
     });
 
 }
@@ -1724,10 +1726,10 @@ async function dialogMindmapPrivacy() {
     const eltActions = modMdc.mkMDCdialogActions([btnClose]);
     const dlg = await modMdc.mkMDCdialog(body, eltActions);
     return await new Promise((resolve) => {
-        dlg.dom.addEventListener("MDCDialog:closed", errorHandlerAsyncEvent(async _evt => {
+        dlg.dom.addEventListener("MDCDialog:closed", async _evt => {
             // FIX-ME: Save changes
             resolve(undefined);
-        }));
+        });
     });
 
 }

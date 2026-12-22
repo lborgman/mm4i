@@ -2,7 +2,7 @@
 
 const importFc4i = window["importFc4i"];
 // const mkElt = window["mkElt"];
-// const errorHandlerAsyncEvent = window["errorHandlerAsyncEvent"];
+// const OLDerrorHandlerAsyncEvent = window["OLDerrorHandlerAsyncEvent"];
 
 const CUST_REND_VER = "0.0.1";
 window["logConsoleHereIs"](`here is jssm-tools.js, module,${CUST_REND_VER}`);

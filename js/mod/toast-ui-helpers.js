@@ -15,7 +15,7 @@ const importFc4i = window["importFc4i"];
 
 
 const mkElt = window["mkElt"];
-const errorHandlerAsyncEvent = window["errorHandlerAsyncEvent"];
+// const OLDerrorHandlerAsyncEvent = window["OLDerrorHandlerAsyncEvent"];
 const modTools = await importFc4i("toolsJs");
 const modMdc = await importFc4i("util-mdc");
 const modBasic = await importFc4i("basic-ui");
@@ -161,7 +161,7 @@ async function dialogLink(editor, wantsLinkType) {
     const dlg = await modMdc.mkMDCdialog(body, eltActions);
     updateButtonsEtc();
     const answer = await new Promise((resolve) => {
-        dlg.dom.addEventListener("MDCDialog:closed", errorHandlerAsyncEvent(async evt => {
+        dlg.dom.addEventListener("MDCDialog:closed", async evt => {
             const action = evt.detail.action;
             switch (action) {
                 case "confirm":
@@ -173,7 +173,7 @@ async function dialogLink(editor, wantsLinkType) {
                 default:
                     throw Error(`error in MDC dialog, action is "${action}"`)
             }
-        }));
+        });
     });
 
 

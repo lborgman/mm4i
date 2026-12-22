@@ -5,15 +5,29 @@ window["logConsoleHereIs"](`here is stairs.js, module, ${STAIRS_VER}`);
 if (document.currentScript) { throw "stairs.js is not loaded as module"; }
 
 const mkElt = window["mkElt"];
-const errorHandlerAsyncEvent = window["errorHandlerAsyncEvent"];
+// const OLDerrorHandlerAsyncEvent = window["OLDerrorHandlerAsyncEvent"];
 const importFc4i = window["importFc4i"];
 
 const modTools = await importFc4i("toolsJs");
 const modMdc = await importFc4i("util-mdc");
 const modBasic = await importFc4i("basic-ui");
+const modBear = await importFc4i("bear-html");
 const modCustRend = await importFc4i("jsmind-cust-rend");
 // const modShieldClick = await importFc4i("shield-click");
 
+/**
+ * @param {string} iconName
+ * @param {string} [label]
+ * @returns {HTMLButtonElement}
+ */
+function mkIconButton(iconName, label = "") {
+    const icon = modBasic.mkMdcIcon(iconName) ;
+    const btn = modBear.createButton({
+        icon,
+        label
+    });
+    return btn;
+}
 
 const vieweditShieldId = "stair-view-edit-shield";
 const vieweditControlId = "stair-view-edit-control";
@@ -49,26 +63,30 @@ export async function dialogStairs() {
     `;
     refreshListing();
     function addStairControlEdit(nameStair, bodyClickHandler) {
-        const btnPrev = modMdc.mkMDCiconButton("arrow_back_ios_new");
+        // const btnPrev = modMdcOLD.OLDmkMDCiconButton("arrow_back_ios_new");
+        const btnPrev = mkIconButton("arrow_back_ios_new");
         btnPrev.id = "prev-stair-step";
-        btnPrev.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+        btnPrev.addEventListener("click", async evt => {
             evt.stopPropagation();
             alert("not implemented here");
-        }));
+        });
         // btnPrev.inert = true;
-        const btnNext = modMdc.mkMDCiconButton("arrow_forward_ios");
+        // const btnNext = modMdcOLD.OLDmkMDCiconButton("arrow_forward_ios");
+        const btnNext = mkIconButton("arrow_forward_ios");
         btnNext.id = "next-stair-step";
-        btnNext.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+        btnNext.addEventListener("click", async evt => {
             evt.stopPropagation();
             alert("not implemented here");
-        }));
-        const btnSave = modMdc.mkMDCiconButton("save", "Save stair");
+        });
+        // const btnSave = modMdcOLD.OLDmkMDCiconButton("save", "Save stair");
+        const btnSave = mkIconButton("save", "Save stair");
         btnSave.addEventListener("click", evt => {
             evt.stopPropagation();
             saveStair(nameMM, nameStair);
             modMdc.mkMDCsnackbar(`Saved stair "${nameStair}"`);
         })
-        const btnCloseEdit = modMdc.mkMDCiconButton("close", "Cancel");
+        // const btnCloseEdit = modMdcOLD.OLDmkMDCiconButton("close", "Cancel");
+        const btnCloseEdit = mkIconButton("close", "Cancel");
         const eltInfoStair = mkElt("span", undefined, `Edit stair "${nameStair}"`);
         const divControl = mkElt("div", undefined, [
             eltInfoStair,
@@ -78,7 +96,7 @@ export async function dialogStairs() {
             btnCloseEdit,
         ]);
         divControl.id = vieweditControlId;
-        btnCloseEdit.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+        btnCloseEdit.addEventListener("click", async evt => {
             // evt.stopPropagation();
             evt.stopImmediatePropagation();
             const stairScreen = screenStair();
@@ -100,27 +118,30 @@ export async function dialogStairs() {
             document.body.removeEventListener("click", bodyClickHandler);
             exitEditOrView();
             viewStair(nameStair);
-        }));
+        });
         document.body.appendChild(divControl);
     }
 
     function addStairControlView(nameStair) {
-        const btnPrev = modMdc.mkMDCiconButton("arrow_back_ios_new", "Previous");
+        // const btnPrev = modMdcOLD.OLDmkMDCiconButton("arrow_back_ios_new", "Previous");
+        const btnPrev = mkIconButton("arrow_back_ios_new", "Previous");
         btnPrev.id = "prev-stair-step";
         // btnPrev.inert = true;
-        const btnNext = modMdc.mkMDCiconButton("arrow_forward_ios", "Next");
+        // const btnNext = modMdcOLD.OLDmkMDCiconButton("arrow_forward_ios", "Next");
+        const btnNext = mkIconButton("arrow_forward_ios", "Next");
         btnNext.id = "next-stair-step";
-        btnPrev.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+        btnPrev.addEventListener("click", async evt => {
             evt.stopPropagation();
             stepPrevNext(false);
-        }));
+        });
         btnNext.addEventListener("click", evt => {
             evt.stopPropagation();
             stepPrevNext(true);
         });
 
 
-        const btnCloseView = modMdc.mkMDCiconButton("close", "Hide stair");
+        // const btnCloseView = modMdcOLD.OLDmkMDCiconButton("close", "Hide stair");
+        const btnCloseView = mkIconButton("close", "Hide stair");
         const eltInfoStair = mkElt("span", undefined, `Stair "${nameStair}"`);
         const divControl = mkElt("div", undefined, [
             eltInfoStair,
@@ -147,7 +168,7 @@ export async function dialogStairs() {
         ourStairs.forEach(obj => {
             const nameStair = obj.nameStair;
             // const strVal = obj.strStair;
-            // const btnName = modMdc.mkMDCbutton(nameStair);
+            // const btnName = modMdcOld.OldmkMDCbutton(nameStair);
             const spanName = mkElt("span", undefined, nameStair);
             spanName.style = `
                 background: orange;
@@ -157,25 +178,28 @@ export async function dialogStairs() {
                 NOfont-weight: bold;
                 font-size: 1.5rem;
             `;
-            const btnView = modMdc.mkMDCiconButton("visibility", `Show stair "${nameStair}"`)
-            const btnEdit = modMdc.mkMDCiconButton("edit", `Edit stair "${nameStair}"`)
-            const btnDelete = modMdc.mkMDCiconButton("delete_forever", `Delete stair "${nameStair}"`);
-            btnView.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+            // const btnView = modMdcOLD.OLDmkMDCiconButton("visibility", `Show stair "${nameStair}"`)
+            const btnView = mkIconButton("visibility", `Show stair "${nameStair}"`)
+            // const btnEdit = modMdcOLD.OLDmkMDCiconButton("edit", `Edit stair "${nameStair}"`)
+            const btnEdit = mkIconButton("edit", `Edit stair "${nameStair}"`)
+            // const btnDelete = modMdcOLD.OLDmkMDCiconButton("delete_forever", `Delete stair "${nameStair}"`);
+            const btnDelete = mkIconButton("delete_forever", `Delete stair "${nameStair}"`);
+            btnView.addEventListener("click", async evt => {
                 evt.stopPropagation();
                 theDialog.mdc.close();
                 viewStair(nameStair);
-            }));
+            });
             btnEdit.addEventListener("click", evt => {
                 evt.stopPropagation();
                 editStair(nameStair);
             });
-            btnDelete.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+            btnDelete.addEventListener("click", async evt => {
                 evt.stopPropagation();
                 const answer = await modMdc.mkMDCdialogConfirm(`Delete stair "${nameStair}"`, "Yes", "Cancel");
                 if (!answer) return;
                 deleteStair(nameMM, nameStair);
                 refreshListing();
-            }));
+            });
             const divEntry = mkElt("div", undefined, [spanName, btnView, btnEdit, btnDelete]);
             divEntry.style = `
               display: grid;
@@ -225,7 +249,8 @@ export async function dialogStairs() {
             `),
     ]);
     const divInfoCollapsible = modTools.mkHeightExpander(divInfo);
-    const btnInfo = modMdc.mkMDCiconButton("info", "What is mindmap stairs?");
+    // const btnInfo = modMdcOLD.OLDmkMDCiconButton("info", "What is mindmap stairs?");
+    const btnInfo = mkIconButton("info", "What is mindmap stairs?");
     // const eltIconInfo = modMdc.mkMDCicon("info_i");
     // const btnInfo = modMdc.mkMDCfab(eltIconInfo, "What is a stair here?", true);
     eltTitle.appendChild(btnInfo);
@@ -254,7 +279,8 @@ export async function dialogStairs() {
 
     const inpName = modMdc.mkMDCtextFieldInput();
     const tfName = modMdc.mkMDCtextField("New stair's name", inpName);
-    const btnNameAdd = modMdc.mkMDCbutton("Add", "raised");
+    // const btnNameAdd = modMdcOLD.OLDmkMDCbutton("Add", "raised");
+    const btnNameAdd = modBear.createButton({ label: "Add" });
     const divName = mkElt("p", undefined, [
         tfName,
         btnNameAdd,

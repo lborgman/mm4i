@@ -1038,7 +1038,7 @@ export async function mkMDCdialogConfirm(body, titleOk, titleCancel, funCheckSav
     const eltActions = mkMDCdialogActions(arrBtns);
     const dlg = await mkMDCdialog(body, eltActions);
     return await new Promise((resolve) => {
-        dlg.dom.addEventListener("MDCDialog:closing", errorHandlerAsyncEvent(async (evt) => {
+        dlg.dom.addEventListener("MDCDialog:closing", async (evt) => {
             // evt.stopPropagation();
             if (funCheckSave) console.warn("MDCDialog:closing", evt);
             if (funCheckSave) {
@@ -1048,8 +1048,8 @@ export async function mkMDCdialogConfirm(body, titleOk, titleCancel, funCheckSav
                     funCheckSave(true);
                 }
             }
-        }));
-        dlg.dom.addEventListener("MDCDialog:closed", errorHandlerAsyncEvent(async evt => {
+        });
+        dlg.dom.addEventListener("MDCDialog:closed", async evt => {
             if (funCheckSave) console.warn("MDCDialog:closed", evt);
             const action = evt.detail.action;
             switch (action) {
@@ -1063,7 +1063,7 @@ export async function mkMDCdialogConfirm(body, titleOk, titleCancel, funCheckSav
                 default:
                     throw Error(`error in mkMDCdialogConfirm, action is ${action}`)
             }
-        }));
+        });
     });
 }
 export async function mkMDCdialogGetValue(body, funValue, titleOk) {
@@ -1071,14 +1071,14 @@ export async function mkMDCdialogGetValue(body, funValue, titleOk) {
     const eltActions = mkMDCdialogActions([btnOk]);
     const dlg = await mkMDCdialog(body, eltActions);
     return await new Promise((resolve) => {
-        dlg.dom.addEventListener("MDCDialog:closed", errorHandlerAsyncEvent(async evt => {
+        dlg.dom.addEventListener("MDCDialog:closed", async evt => {
             const action = evt.detail.action;
             console.log("mkMDCdialogGetValue", { action });
             if (action == "getvalue") {
                 const value = funValue();
                 resolve(value)
             } else { resolve(); }
-        }));
+        });
     });
 }
 export function mkMDCdialogAlertWait(body, titleClose) {
@@ -1682,7 +1682,7 @@ export function mkUploadedPreviews() {
         await wait4mutations(divOutput, 200);
  
         let outputTitle;
-        btnSearch.addEventListener("click", errorHandlerAsyncEvent(async evt => {
+        btnSearch.addEventListener("click", OLDerrorHandlerAsyncEvent(async evt => {
             evt.preventDefault();
             if (btnSearch.disabled) return;
             btnSearch.disabled = true;

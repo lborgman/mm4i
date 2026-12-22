@@ -3,7 +3,7 @@
 const importFc4i = window["importFc4i"];
 const mkElt = window["mkElt"];
 // @ts-ignore
-const errorHandlerAsyncEvent = /** @type {function} */ (window["errorHandlerAsyncEvent"]);
+// const OLDerrorHandlerAsyncEvent = /** @type {function} */ (window["OLDerrorHandlerAsyncEvent"]);
 const jsMind = window["jsMind"];
 
 const CUST_REND_VER = "0.0.3";
@@ -640,7 +640,7 @@ export class CustomRenderer4jsMind {
             const currentLineValues = getLineValues();
             return JSON.stringify(initialLineValues) != JSON.stringify(currentLineValues);
         }
-        // btnSaveMm.addEventListener("click", errorHandlerAsyncEvent(async () => {
+        // btnSaveMm.addEventListener("click", OLDerrorHandlerAsyncEvent(async () => {
         async function funBtnSaveMm() {
             rend.setMindmapGlobals(tempGlobals);
             rend.applyThisMindmapGlobals();
@@ -1300,17 +1300,20 @@ export class CustomRenderer4jsMind {
         */
 
 
-        const inpChkShapeBg = modMdc.mkMDCcheckboxInput();
+        // const inpChkShapeBg = modMdcOLD.mkMDCcheckboxInput();
+        const inpChkShapeBg2 = mkElt("input", { type: "checkbox" });
         if (currentShapeEtc?.shapeBoxBg != undefined) {
-            inpChkShapeBg.checked = currentShapeEtc.shapeBoxBg;
+            inpChkShapeBg2.checked = currentShapeEtc.shapeBoxBg;
         } else {
-            inpChkShapeBg.checked = true;
+            inpChkShapeBg2.checked = true;
         }
-        const chkShapeBg = await modMdc.mkMDCcheckboxElt(inpChkShapeBg, "Transparent box");
-        const divShapeBg = mkElt("div", undefined, chkShapeBg);
+        // const chkShapeBg = await modMdcOLD.mkMDCcheckboxElt(inpChkShapeBg, "Transparent box");
+        const chkShapeBg2 = mkElt("label", undefined, [inpChkShapeBg2, "Transparent box2"]);
+
+        const divShapeBg = mkElt("div", undefined, chkShapeBg2);
         divShapeBg.style.marginBottom = "10px";
         divShapes.appendChild(divShapeBg);
-        inpChkShapeBg.addEventListener("input", () => {
+        inpChkShapeBg2.addEventListener("input", () => {
             console.log("inpChkShapgeBg input", inpChkShapeBg.checked);
             currentShapeEtc.shapeBoxBg = inpChkShapeBg.checked;
         })
@@ -1528,8 +1531,9 @@ export class CustomRenderer4jsMind {
         `;
 
         // const temp = document.getElementById("div-clipboard-image-2") debugger;
-        const btnClipboard = modMdc.mkMDCbutton("Clipboard", "raised");
-        btnClipboard.addEventListener("click", errorHandlerAsyncEvent(async () => {
+        // const btnClipboard = modMdcOLD.OLDmkMDCbutton("Clipboard", "raised");
+        const btnClipboard = modBear.createButton({ label: "Clipboard" });
+        btnClipboard.addEventListener("click", async () => {
             const added = await getBgFromClipboard(divClipboardImageBg);
             console.log({ added });
             if (!added) return;
@@ -1570,7 +1574,7 @@ export class CustomRenderer4jsMind {
                 currentShapeEtc.background = modJsEditCommon.mkJmnodeBgObj(currentBgName, bgValue)
                 debounceApplyCurrentBgToCopied();
             }
-        }));
+        });
         async function onSliderChange(val) {
             console.log("onSliderChange", val);
             const blur = val;
@@ -1861,7 +1865,7 @@ export class CustomRenderer4jsMind {
         // radChoiceLink = divBgChoices.querySelector("#bg-choice-img-link");
         // console.log({ radChoiceLink });
         setBgChoiceThis(bgChoiceNone);
-        divBgChoices.addEventListener("input", errorHandlerAsyncEvent(async evt => {
+        divBgChoices.addEventListener("input", async evt => {
             evt.stopPropagation();
             evt.stopImmediatePropagation();
             // console.log("hej input");
@@ -1893,7 +1897,7 @@ export class CustomRenderer4jsMind {
                     debounceApplyCurrentBgToCopied();
                 }
             }, 100);
-        }));
+        });
 
         async function getBgCssCheckedInp() {
             // console.trace("getBgCssValueElt");
@@ -2045,13 +2049,14 @@ export class CustomRenderer4jsMind {
 
 
         // let blobBg;
-        const btnChangeBg = modMdc.mkMDCbutton("Change", "raised");
-        btnChangeBg.addEventListener("click", errorHandlerAsyncEvent(async () => {
+        // const btnChangeBg = modMdcOLD.OLDmkMDCbutton("Change", "raised");
+        const btnChangeBg = modBear.createButton({ label: "Change" });
+        btnChangeBg.addEventListener("click", async () => {
             await dlgBgImage();
-        }));
+        });
         async function dlgBgImage() {
             // const eltInfoAdd = mkElt("p", undefined, `You can add a background image either as a link or as an image from cliboard.`);
-            // const btnLink = modMdcOLD.mkMDCbutton("Link", "raised");
+            // const btnLink = modMdcOLD.OLDmkMDCbutton("Link", "raised");
 
             /*
             const body = mkElt("div", { id: "dlg-body-node-background" }, [
@@ -2160,8 +2165,8 @@ export class CustomRenderer4jsMind {
             detNodeChoiceCustom.dataset.jsmindCustom = strCustom;
             await addBackupCustom(objCustom);
         }
-        const btnSelectCustomItem = modMdc.mkMDCbutton("Select database item", "raised");
-        btnSelectCustomItem.addEventListener("click", errorHandlerAsyncEvent(async () => {
+        const btnSelectCustomItem = modMdcOLD.OLDmkMDCbutton("Select database item", "raised");
+        btnSelectCustomItem.addEventListener("click", OLDerrorHandlerAsyncEvent(async () => {
             const objCustom = await modMMhelpers.pasteCustomClipDialog();
             console.log({ objCustom, eltCopied });
             if (!objCustom) return;

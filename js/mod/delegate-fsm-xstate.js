@@ -4,7 +4,7 @@ window["logConsoleHereIs"](`here is deletage-fsm-xstate.js, module,${DELEGATE_FS
 if (document.currentScript) throw Error("import .currentScript"); // is module
 
 const importFc4i = window["importFc4i"];
-const errorHandlerAsyncEvent = window["errorHandlerAsyncEvent"];
+// const OLDerrorHandlerAsyncEvent = window["OLDerrorHandlerAsyncEvent"];
 
 /*
 Grok recommends XState:

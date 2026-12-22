@@ -4,7 +4,7 @@ if (window["logConsoleHereIs"]) window["logConsoleHereIs"](`here is color-tools.
 if (document.currentScript) { throw "color-tools.js is not loaded as module"; }
 
 // const mkElt = window["mkElt"];
-// const errorHandlerAsyncEvent = window["errorHandlerAsyncEvent"];
+// const OLDerrorHandlerAsyncEvent = window["OLDerrorHandlerAsyncEvent"];
 // const importFc4i = window["importFc4i"];
 
 

@@ -871,7 +871,7 @@ export async function pasteCustomClipDialog() {
     const dlg = await modMdc.mkMDCdialog(body, eltActions);
     function closeDialog() { dlg.mdc.close(); }
     return await new Promise((resolve, reject) => {
-        dlg.dom.addEventListener("MDCDialog:closed", errorHandlerAsyncEvent(async evt => {
+        dlg.dom.addEventListener("MDCDialog:closed", OLDerrorHandlerAsyncEvent(async evt => {
             const action = evt.detail.action;
             console.log({ action, result });
             resolve(result);
@@ -902,7 +902,7 @@ async function mkDivOneCustomClip(objCustomClip) {
         const divBlob = mkElt("div", { class: "dialog-mindmaps-image" }, eltBlob);
         divClipInner.appendChild(divBlob);
     }
-    const btnRemove = modMdc.mkMDCiconButton("close", "Remove from custom clips");
+    const btnRemove = modMdcOLD.OLDmkMDCiconButton("close", "Remove from custom clips");
     btnRemove.classList.add("upper-left-remove-button");
     btnRemove.addEventListener("click", evt => {
         evt.stopPropagation();
@@ -948,7 +948,7 @@ export async function dialogAdded2CustomClipboard(objAdded) {
     const info = mkElt("p", undefined, [
         "To use it open a mindmap and edit a node.",
     ]);
-    const btn = modMdc.mkMDCbutton("Show custom clipboard", "raised");
+    const btn = modMdcOLD.OLDmkMDCbutton("Show custom clipboard", "raised");
     btn.addEventListener("click", evt => {
         dialogShowCustomClipboard();
         closeDialog();
