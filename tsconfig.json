@@ -2,7 +2,10 @@
   "compilerOptions": {
     "target": "ES2022",
     "module": "ESNext",
-    "lib": ["ES2022", "DOM"],
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
@@ -13,9 +16,11 @@
     // "suggest.completeJSDocs": false,
   },
   "include": [
-    "js/**/*",
-    "init-error-new.js",
-    "global.d.ts",
-    "types.d.ts"
+    "**/*.js",
+    "**/*.d.ts"
+  ],
+  "exclude": [
+    "OLDnode_modules/**",
+    "node_modules/**"
   ]
 }
