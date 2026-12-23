@@ -160,29 +160,37 @@ const _dynamicObject = {
     department: "engineering",
 };
 
+/**
+ * @typedef  {string | HTMLElement | (string | HTMLElement)[]} MkEltFnInner
+ */
+/**
+ * @typedef {<T extends string>(
+ *   type: T,
+ *   attrib?: DynamicStringObject,
+ *   inner?: MkEltFnInner
+ * ) => T extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[T] : HTMLElement} MkEltFn
+ */
 
 
-/** @global */
-window.mkElt = (() => {
-    /**
-     * @param {string} type 
-     * @param {DynamicStringObject} [attrib]
-     * @param {string|string[]|HTMLElement|HTMLElement[]} [inner]
-     * @returns {HTMLElement}
-     */
+/* @global */
+var mkElt = (() => {
+    /** @type {MkEltFn} */
     function mkElt(type, attrib, inner) {
         const elt = document.createElement(type);
-
         /**
-         * 
-         * @param {HTMLElement | HTMLElement[] | string | string[]} inr 
+         * @param {MkEltFnInner} inr 
          */
         function addInner(inr) {
-            if (inr instanceof Element) {
+            if (inr instanceof HTMLElement) {
                 elt.appendChild(inr);
-            } else {
-                const txt = document.createTextNode(inr.toString());
+            } else if ("string" == typeof inr) {
+                const txt = document.createTextNode(String(inr));
                 elt.appendChild(txt);
+            } else {
+                const msg = "Not element or string";
+                console.error(msg, elt);
+                debugger;
+                throw Error(msg);
             }
         }
         if (inner) {
@@ -200,7 +208,16 @@ window.mkElt = (() => {
     }
     return mkElt;
 })();
+window.mkElt = mkElt;
 
+// FIX-ME: testing JsDoc for mkElt
+// seems ok
+// const btn = mkElt("input", {type:"text"}, "testing");
+const btn = mkElt("button", undefined, "testing");
+btn.value = "blue";
+btn.disabled = true;
+const inp = mkElt("input", { type: "text" }, "testing");
+inp.value = "blue";
 
 // https://stackoverflow.com/questions/61080783/handling-errors-in-async-event-handlers-in-javascript-in-the-web-browser
 /** @global */

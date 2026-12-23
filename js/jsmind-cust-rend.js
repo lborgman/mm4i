@@ -1,7 +1,7 @@
 // @ts-check
 
 const importFc4i = window["importFc4i"];
-const mkElt = window["mkElt"];
+// const mkElt = window["mkElt"];
 // @ts-ignore
 // const OLDerrorHandlerAsyncEvent = /** @type {function} */ (window["OLDerrorHandlerAsyncEvent"]);
 const jsMind = window["jsMind"];
@@ -377,9 +377,7 @@ export class CustomRenderer4jsMind {
             inpBgMmColor.value = hex;
             const arrRgba = modColorTools.toRgbaArr(s.backgroundColor);
             const opacity = arrRgba[3] / 255;
-            const funChange = () => {
-                console.log("change op");
-            }
+            // const _funChange = () => { console.log("change op"); }
             const funInput = () => {
                 console.log("input op");
                 funDebounceSomethingToSaveMm();
@@ -614,7 +612,8 @@ export class CustomRenderer4jsMind {
 
         // const btnSaveMm = modMdcOLD.mkMDCdialogButton("Save", "save", true);
         // const btnSaveMm = modBasic.mkButton("Save", "save", true);
-        const btnSaveMm = mkElt("button", undefined, "Save");
+        // const btnSaveMm = /** @type {HTMLButtonElement} */ (mkElt("button", undefined, "Save"));
+        const btnSaveMm = /** @type {HTMLButtonElement} */ (mkElt("button", undefined, "Save"));
 
         // const btnCancelMm = modMdcOLD.mkMDCdialogButton("Cancel", "close");
         // const btnCancelMm = modBasic.mkButton("Cancel", "close");

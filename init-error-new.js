@@ -201,6 +201,12 @@ var mkElt = (() => {
     return mkElt;
 })();
 window.mkElt = mkElt;
+// FIX-ME: testing JsDoc for mkElt
+// seems ok
+const inp = mkElt("input", { type: "text" }, "testing");
+inp.value = "blue";
+const btn = mkElt("button", { type: "text" }, "testing");
+btn.style.color = "blue";
 
 
 /*

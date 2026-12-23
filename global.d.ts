@@ -10,7 +10,7 @@ declare global {
    *        Optional text or child nodes
    * @returns {HTMLElement}
    */
-  function mkElt(
+  function OLD2mkElt(
     type: string,
     attrib?: Record<string, string | number | boolean> | null,
     inner?: string | HTMLElement | readonly (string | HTMLElement)[] | null
@@ -31,19 +31,6 @@ declare global {
    */
   function makeAbsLink(relLink: string): string;
 
-
-  // make them available on window too (in case some old code uses window.mkElt)
-  /*
-  interface Window {
-    mkElt: typeof mkElt;
-    logConsoleHereIs: typeof logConsoleHereIs;
-    importFc4i: typeof importFc4i;
-  }
-  */
-
-  // This trick merges globals into window (no need for explicit interface Window {} block)
-  // ... but it is not officially supported (yet).
-  var window: Window & typeof globalThis;
 }
 
 
